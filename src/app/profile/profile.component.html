@@ -1,0 +1,28 @@
+<<div class="container">
+  <h1>Profile Page</h1>
+
+  <div *ngIf="user; else notLogged">
+    <div class="card" style="max-width: 540px;">
+      <div class="row g-0">
+        <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
+          <img [src]="user.image" [alt]="user.name"
+               class="img-fluid rounded-circle" style="max-width: 120px;">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h5 class="card-title">{{ user.name }}</h5>
+            <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+            <button class="btn btn-secondary" (click)="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #notLogged>
+    <div class="alert alert-warning">
+      You are not logged in. <a routerLink="/login">Login here</a>.
+    </div>
+  </ng-template>
+</div>
+
