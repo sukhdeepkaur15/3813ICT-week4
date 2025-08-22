@@ -1,28 +1,46 @@
-<<div class="container">
+<div class="container mt-4" *ngIf="currentUser; else notLogged">
   <h1>Profile Page</h1>
 
-  <div *ngIf="user; else notLogged">
-    <div class="card" style="max-width: 540px;">
-      <div class="row g-0">
-        <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
-          <img [src]="user.image" [alt]="user.name"
-               class="img-fluid rounded-circle" style="max-width: 120px;">
-        </div>
-        <div class="col-md-8">
-          <div class="card-body">
-            <h5 class="card-title">{{ user.name }}</h5>
-            <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
-            <button class="btn btn-secondary" (click)="logout()">Logout</button>
-          </div>
-        </div>
-      </div>
+  <div class="card p-3" style="max-width: 600px;">
+    <div class="mb-3 text-center">
+      <img [src]="currentUser.image || 'assets/default-avatar.png'" 
+           [alt]="currentUser.username" 
+           class="img-fluid rounded-circle" style="max-width: 120px;">
     </div>
-  </div>
 
-  <ng-template #notLogged>
-    <div class="alert alert-warning">
-      You are not logged in. <a routerLink="/login">Login here</a>.
-    </div>
-  </ng-template>
+    <form (ngSubmit)="saveProfile()">
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" class="form-control" [(ngModel)]="currentUser.username" name="username">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" class="form-control" [(ngModel)]="currentUser.email" name="email">
+      </div>
+
+      <div class="mb-3">
+        <label for="birthdate" class="form-label">Birthdate</label>
+        <input type="date" id="birthdate" class="form-control" [(ngModel)]="currentUser.birthdate" name="birthdate">
+      </div>
+
+      <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" id="age" class="form-control" [(ngModel)]="currentUser.age" name="age">
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+        <button type="button" class="btn btn-danger" (click)="logout()">Logout</button>
+      </div>
+    </form>
+  </div>
 </div>
+
+<ng-template #notLogged>
+  <div class="alert alert-warning mt-3">
+    You are not logged in. <a routerLink="/login">Login here</a>.
+  </div>
+</ng-template>
+
 
